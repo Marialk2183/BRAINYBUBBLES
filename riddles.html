@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Riddles for Kids</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .header {
+      background-color: #7fb77e;
+      padding: 20px;
+      color: white;
+      text-shadow: 2px 2px 5px #444;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    .riddle-container {
+      margin: 30px auto;
+    }
+
+    .riddle-display {
+      padding: 20px;
+      font-size: 1.5rem;
+      background-color: #fef9c3;
+      border: 2px dashed #ffa500;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .input-container {
+      margin: 10px 0;
+    }
+
+    input {
+      padding: 10px;
+      width: 50%;
+      font-size: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    .check-button {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 10px 0;
+    }
+
+    .check-button:hover {
+      background-color: #0056b3;
+    }
+
+    .result-display {
+      margin-top: 20px;
+      font-size: 1.3rem;
+    }
+
+    .footer {
+      margin-top: 30px;
+      padding: 15px;
+      background-color: #7fb77e;
+      color: white;
+      font-size: 1rem;
+    }
+
+
+    button {
+      background-color: #e18af2;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 10px 20px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #57bbe9;
+    }
+  </style>
+</head>
+<body>
+  <button id="home-button" onclick="location.href='index.html'">Go to Home</button>
+  <header class="header">
+    <h1>💡 Daily Riddles for Kids 💡</h1>
+  </header>
+
+  <main class="riddle-container">
+    <div class="riddle-display" id="riddleDisplay">Click "New Riddle" to start!</div>
+    <div class="input-container">
+      <input type="text" id="userAnswer" placeholder="Enter your answer here">
+    </div>
+    <button id="checkAnswer" class="check-button">Check Answer</button>
+    <button id="newRiddle" class="check-button">New Riddle</button>
+    <div class="result-display" id="resultDisplay"></div>
+  </main>
+
+  <footer class="footer">
+    <p>🌟 Challenge Your Mind and Have Fun! 🌟</p>
+  </footer>
+
+  <script>
+    const riddles = [
+      { 
+        question: "What has to be broken before you can use it?", 
+        answer: "egg" 
+      },
+      { 
+        question: "I’m tall when I’m young, and I’m short when I’m old. What am I?", 
+        answer: "candle" 
+      },
+      { 
+        question: "What has one eye, but can’t see?", 
+        answer: "needle" 
+      },
+      { 
+        question: "The more of this you take, the more you leave behind. What is it?", 
+        answer: "footsteps" 
+      },
+      { 
+        question: "I’m light as a feather, yet the strongest man can’t hold me for much longer. What am I?", 
+        answer: "breath" 
+      },
+
+      { question: "The more of this you take, the more you leave behind. What is it?", answer: "footsteps" },
+  { question: "What has to be broken before you can use it?", answer: "egg" },
+  { question: "I’m tall when I’m young, and I’m short when I’m old. What am I?", answer: "candle" },
+  { question: "What has one eye, but can’t see?", answer: "needle" },
+  { question: "I’m light as a feather, yet the strongest man can’t hold me for much longer. What am I?", answer: "breath" },
+  { question: "What has a head, a tail, is brown, and has no legs?", answer: "penny" },
+  { question: "What comes once in a minute, twice in a moment, but never in a thousand years?", answer: "letter m" },
+  { question: "What begins with T, ends with T, and has T in it?", answer: "teapot" },
+  { question: "What has many keys but can’t open a single lock?", answer: "piano" },
+  { question: "What can you keep after giving it to someone?", answer: "your word" },
+  { question: "I shave every day, but my beard stays the same. What am I?", answer: "barber" },
+  { question: "The more you take, the more you leave behind. What am I?", answer: "footsteps" },
+  { question: "What can travel around the world while staying in the corner?", answer: "stamp" },
+  { question: "What has hands, but can’t clap?", answer: "clock" },
+  { question: "I am an odd number. Take away one letter and I become even. What am I?", answer: "seven" },
+  { question: "What has a heart that doesn’t beat?", answer: "artichoke" },
+  { question: "What can you catch, but not throw?", answer: "cold" },
+  { question: "I speak without a mouth and hear without ears. I have nobody, but I come alive with the wind. What am I?", answer: "echo" },
+  { question: "What has roots as nobody sees, is taller than trees, up, up it goes, and yet it never grows?", answer: "mountain" },
+  { question: "What runs all around a backyard, yet never moves?", answer: "fence" },
+  { question: "What can fill a room but takes up no space?", answer: "light" },
+  { question: "The more you take away, the bigger I become. What am I?", answer: "hole" },
+  { question: "Where does today come before yesterday?", answer: "dictionary" },
+  { question: "What has an end but no beginning, a home but no family, and grows without being alive?", answer: "ring" },
+  { question: "What goes up but never comes down?", answer: "age" },
+  { question: "What has an answer but no question?", answer: "telephone" },
+  { question: "What can run but never walks, has a bed but never sleeps, has a mouth but never talks?", answer: "river" },
+  { question: "What has cities, but no houses; forests, but no trees; and rivers, but no water?", answer: "map" },
+  { question: "What is black when it’s clean and white when it’s dirty?", answer: "chalkboard" },
+  { question: "What is so fragile that saying its name breaks it?", answer: "silence" },
+  { question: "I’m found in socks, scarves, and mittens; and often in the paws of playful kittens. What am I?", answer: "yarn" },
+  { question: "What can you hold in your left hand but not in your right?", answer: "your right elbow" },
+  { question: "I’m not alive, but I can grow; I don’t have lungs, but I need air; and I don’t have a mouth, but water kills me. What am I?", answer: "fire" },
+  { question: "The more of me you take, the more you leave behind. What am I?", answer: "footsteps" },
+  { question: "What has a neck but no head?", answer: "bottle" },
+  { question: "What four-letter word can be written forward, backward, or upside down, and can still be read from left to right?", answer: "noon" },
+  { question: "What has words, but never speaks?", answer: "book" },
+  { question: "What starts with an E, ends with an E, but only has one letter in it?", answer: "envelope" },
+  { question: "What has teeth but can’t bite?", answer: "comb" },
+  { question: "What has an eye but can’t see?", answer: "needle" },
+  { question: "What gets wetter the more it dries?", answer: "towel" },
+  { question: "What has no beginning, end, or middle?", answer: "doughnut" },
+  { question: "What comes down but never goes up?", answer: "rain" },
+  { question: "What is always in front of you but can’t be seen?", answer: "future" },
+  { question: "I’m always hungry and will die if not fed, but whatever I touch will soon turn red. What am I?", answer: "fire" },
+  { question: "The person who makes it has no need of it, and neither does the person who buys it. The person who uses it never knows they are using it. What is it?", answer: "coffin" },
+  { question: "What has 88 keys but can’t open a single lock?", answer: "piano" },
+  { question: "What begins with P, ends with E, and has thousands of letters?", answer: "post office" },
+  { question: "What can you make that no one—not even you—can see?", answer: "noise" }
+
+    ];
+
+    let currentRiddle = null;
+
+    const riddleDisplay = document.getElementById('riddleDisplay');
+    const userAnswer = document.getElementById('userAnswer');
+    const resultDisplay = document.getElementById('resultDisplay');
+    const checkAnswerButton = document.getElementById('checkAnswer');
+    const newRiddleButton = document.getElementById('newRiddle');
+
+    // Function to load a new riddle
+    function loadNewRiddle() {
+      currentRiddle = riddles[Math.floor(Math.random() * riddles.length)];
+      riddleDisplay.textContent = currentRiddle.question;
+      userAnswer.value = '';
+      resultDisplay.textContent = '';
+    }
+
+    // Function to check the user's answer
+    function checkAnswer() {
+      const userResponse = userAnswer.value.trim().toLowerCase();
+      if (userResponse === currentRiddle.answer) {
+        resultDisplay.innerHTML = `✅ Correct! The answer is: <strong>${currentRiddle.answer}</strong>`;
+      } else {
+        resultDisplay.innerHTML = `❌ Wrong! The correct answer is: <strong>${currentRiddle.answer}</strong>`;
+      }
+    }
+
+    // Event listeners
+    newRiddleButton.addEventListener('click', loadNewRiddle);
+    checkAnswerButton.addEventListener('click', checkAnswer);
+
+    // Initial load
+    loadNewRiddle();
+  </script>
+</body>
+</html>

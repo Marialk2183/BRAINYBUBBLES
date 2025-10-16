@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Puzzle Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f0f8ff;
+      margin: 0;
+    }
+
+    button {
+      background-color: #e18af2;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 10px 20px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #57bbe9;
+    }
+
+    .game-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-gap: 10px;
+      padding: 20px;
+      margin: 0 auto;
+    }
+
+    .card {
+      width: 100px;
+      height: 100px;
+      background-color: #007acc;
+      border-radius: 8px;
+      color: white;
+      font-size: 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .card.flipped {
+      background-color: #ffffff;
+      color: #000;
+      pointer-events: none;
+    }
+
+    .card.matched {
+      background-color: #32cd32;
+      color: #fff;
+      cursor: default;
+    }
+
+    .status-container {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <button id="home-button" onclick="location.href='index.html'">Go to Home</button>
+    <h1>Memory Puzzle Game</h1>
+    <div id="game-board" class="game-board"></div>
+    <div class="status-container">
+      <p id="status"></p>
+      <p id="moves"></p>
+    </div>
+  </div>
+
+  <script>
+    const gameBoard = document.getElementById("game-board");
+    const statusText = document.getElementById("status");
+    const movesText = document.getElementById("moves");
+
+    const levels = [
+    ["🎧", "🎧", "🎤", "🎤", "🎹", "🎹", "🎸", "🎸"],
+  ["👻", "👻", "🎃", "🎃", "👽", "👽", "💀", "💀"],
+      ["🍎", "🍎", "🍌", "🍌", "🍇", "🍇", "🍓", "🍓"],
+      ["🐶", "🐶", "🐱", "🐱", "🐭", "🐭", "🐹", "🐹"],
+      ["⚽", "⚽", "🏀", "🏀", "🎾", "🎾", "🏐", "🏐"],
+      ["❤️", "❤️", "💛", "💛", "💙", "💙", "💚", "💚"],
+      ["🌞", "🌞", "🌙", "🌙", "⭐", "⭐", "☁️", "☁️"],
+      ["🍔", "🍔", "🍕", "🍕", "🌭", "🌭", "🍟", "🍟"],
+  ["🚗", "🚗", "🚕", "🚕", "🚙", "🚙", "🚓", "🚓"],
+  ["👑", "👑", "👒", "👒", "🎩", "🎩", "🧢", "🧢"],
+  ["🌸", "🌸", "🌼", "🌼", "🌻", "🌻", "🌺", "🌺"],
+  ["🦋", "🦋", "🐞", "🐞", "🐝", "🐝", "🐛", "🐛"],
+  ["🎂", "🎂", "🍩", "🍩", "🍪", "🍪", "🍫", "🍫"],
+  ["🚀", "🚀", "🛸", "🛸", "🛳️", "🛳️", "✈️", "✈️"],
+  ["🏠", "🏠", "🏡", "🏡", "🏢", "🏢", "🏦", "🏦"]
+  
+      
+    ];
+
+    let currentLevel = 0;
+    let moves = 0;
+    let flippedCards = [];
+    let matchedCards = [];
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    function createBoard() {
+      gameBoard.innerHTML = "";
+      statusText.textContent = `Level ${currentLevel + 1}`;
+      movesText.textContent = `Moves: ${moves}`;
+      matchedCards = [];
+      flippedCards = [];
+      shuffle(levels[currentLevel]);
+      levels[currentLevel].forEach((card, index) => {
+        const cardElement = document.createElement("div");
+        cardElement.classList.add("card");
+        cardElement.dataset.value = card;
+        cardElement.dataset.index = index;
+        cardElement.addEventListener("click", handleCardClick);
+        gameBoard.appendChild(cardElement);
+      });
+    }
+
+    function handleCardClick(event) {
+      const clickedCard = event.target;
+
+      if (flippedCards.length === 2 || flippedCards.includes(clickedCard)) return;
+
+      showCard(clickedCard);
+      flippedCards.push(clickedCard);
+      moves++;
+      movesText.textContent = `Moves: ${moves}`;
+
+      if (flippedCards.length === 2) {
+        checkForMatch();
+      }
+    }
+
+    function showCard(card) {
+      card.textContent = card.dataset.value;
+      card.classList.add("flipped");
+    }
+
+    function hideCard(card) {
+      setTimeout(() => {
+        card.textContent = "";
+        card.classList.remove("flipped");
+      }, 500);
+    }
+
+    function checkForMatch() {
+      const [card1, card2] = flippedCards;
+
+      if (card1.dataset.value === card2.dataset.value) {
+        card1.classList.add("matched");
+        card2.classList.add("matched");
+        matchedCards.push(card1, card2);
+
+        if (matchedCards.length === levels[currentLevel].length) {
+          if (currentLevel === levels.length - 1) {
+            statusText.textContent = `Game Over! Completed in ${moves} moves!`;
+          } else {
+            setTimeout(() => {
+              currentLevel++;
+              moves = 0;
+              createBoard();
+            }, 1000);
+          }
+        }
+      } else {
+        hideCard(card1);
+        hideCard(card2);
+      }
+
+      flippedCards = [];
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      createBoard();
+    });
+  </script>
+</body>
+</html>

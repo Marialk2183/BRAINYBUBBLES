@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Reader</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #eaabb5, #a4eef0);
+      color: #fff;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-y: scroll;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+
+    .book-images {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .book-images img {
+  width: 250px; /* Increase the width */
+  height: 300px; /* Increase the height */
+  object-fit: contain; /* Ensure the entire image is visible */
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out;
+}
+
+
+    .book-images img:hover {
+      transform: scale(1.1);
+    }
+
+    #pdf-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #pdf-viewer {
+      background: #fff;
+      width: 80%;
+      height: 80%;
+      position: relative;
+      border-radius: 10px;
+    }
+
+    #pdf-embed {
+      width: 100%;
+      height: 100%;
+    }
+
+    #close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 30px;
+      color: #df0bf2;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    footer a {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    button {
+      background-color: #050af9;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 10px 20px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #57bbe9;
+    }
+
+    h1{
+      color: #183809;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    
+  </style>
+</head>
+<body>
+  <button id="home-button" onclick="location.href='index.html'">Go to Home</button>
+  <h1>Choose a Book to Read</h1>
+
+  <div class="book-images">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDnw3e1_yrIJk-pCun9Gx4AhdNCAi12K8ngA&s" alt="Book 1" onclick="showPDF('frozenn_compressed.pdf')">
+    <img src="https://m.media-amazon.com/images/I/71OcGq6i3wL._AC_UF1000,1000_QL80_.jpg" alt="Book 2" onclick="showPDF('gero_compressed.pdf')">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfB_feA_7pBifGL_OYHrMq_iV_J0qYBAOB3w&s" alt="Book 3" onclick="showPDF('harry_compressed.pdf')">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTo85Q9GwjJjpemKcXQvx4rk_2QgW-U3V-9zw&s" alt="Book 4" onclick="showPDF('snow.pdf')">
+    <img src="https://images.justwatch.com/poster/308638371/s166/ben-10.avif" alt="Book 5" onclick="showPDF('ben10_compressed.pdf')">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnlmLtkR8dcRJIJyFI3a_PWGGF13XYP7cRdQ&s" alt="Mickey Mouse Adventures" onclick="showPDF('mickey_adventures_compressed.pdf')">
+<img src="https://prodimage.images-bn.com/pimages/9780794448882_p6_v7_s600x595.jpg" alt="Minnie’s Magical Moments" onclick="showPDF('minnie_magical_compressed.pdf')">
+<img src="https://m.media-amazon.com/images/I/71BT3dfJoKL.jpg" alt="Tom and Jerry Fun Tales" onclick="showPDF('tomandjerry.pdf')">
+<img src="https://m.media-amazon.com/images/M/MV5BYjJmMjBkZjMtZThiZS00Nzk3LWJlN2UtYmE5ZjkyNjJiZjgxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="SpongeBob’s Underwater Fun" onclick="showPDF('spongebob_fun_compressed.pdf')">
+<img src="https://m.media-amazon.com/images/M/MV5BMDgxYjBhM2UtOTQzYy00NTc3LWIwMzktZWVmMDFhOGE0YTI2XkEyXkFqcGc@._V1_.jpg" alt="Dora the Explorer’s Journey" onclick="showPDF('dora_journey_compressed.pdf')">
+
+  </div>
+
+  <div id="pdf-container">
+    <div id="pdf-viewer">
+      <span id="close-btn" onclick="closePDF()">×</span>
+      <embed id="pdf-embed" type="application/pdf"/>
+    </div>
+  </div>
+
+  
+
+  <script>
+    function showPDF(pdfUrl) {
+      // Show PDF container and embed the chosen PDF
+      var pdfContainer = document.getElementById('pdf-container');
+      var pdfEmbed = document.getElementById('pdf-embed');
+      pdfContainer.style.display = 'flex';
+      pdfEmbed.src = pdfUrl;
+    }
+
+    function closePDF() {
+      // Close the PDF viewer
+      var pdfContainer = document.getElementById('pdf-container');
+      pdfContainer.style.display = 'none';
+    }
+  </script>
+  
+</body>
+</html>

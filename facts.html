@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Fun Facts for Kids</title>
+  <style>
+    /* General Reset */
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background-color: #f0f8ff;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    .header {
+      background-color: #ffbf00;
+      padding: 20px;
+      width: 100%;
+    }
+
+    .header h1 {
+      margin: 0;
+      color: #ffffff;
+      text-shadow: 2px 2px 5px #000;
+      font-size: 2rem;
+    }
+
+    .facts-container {
+      margin: 20px auto;
+    }
+
+    .fact-button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 10px;
+      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .fact-button:hover {
+      background-color: #218838;
+      transform: scale(1.05);
+    }
+
+    .fact-display {
+      margin-top: 30px;
+      padding: 20px;
+      font-size: 1.5rem;
+      background-color: #ffffe0;
+      border: 2px dashed #ff8c00;
+      border-radius: 15px;
+      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .footer {
+      margin-top: 30px;
+      padding: 15px;
+      background-color: #ffbf00;
+      color: #ffffff;
+      width: 100%;
+      font-size: 1rem;
+    }
+
+
+    button {
+      background-color: #e18af2;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 10px 20px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #57bbe9;
+    }
+  </style>
+</head>
+<body>
+  <button id="home-button" onclick="location.href='index.html'">Go to Home</button>
+  <header class="header">
+    <h1>✨ Daily Fun Facts for Kids ✨</h1>
+  </header>
+
+  <main class="facts-container">
+    <button id="generateFact" class="fact-button">Show Me a Fact!</button>
+    <div class="fact-display" id="factDisplay">
+      Click the button to see a cool fact!
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>🌟 Explore, Learn, and Have Fun! 🌟</p>
+  </footer>
+
+  <script>
+    const facts = [
+      "A crocodile can't stick its tongue out.",
+      "Honey never spoils. Archaeologists have found pots of honey in ancient Egyptian tombs that are over 3,000 years old and still edible.",
+      "A snail can sleep for three years.",
+      "Bananas are berries, but strawberries aren't.",
+      "A single strand of spider silk is five times stronger than steel of the same thickness.",
+      "Octopuses have three hearts.",
+      "Koalas sleep up to 22 hours a day.",
+      "Butterflies can taste with their feet.",
+      "Sharks existed before trees.",
+      "Elephants are the only animals that can't jump.",
+      "The average person will spend six months of their life waiting for red lights to turn green.",
+      "Cows have best friends and get stressed when separated from them.",
+      "Bees can recognize human faces.",
+      "Rats laugh when they're tickled.",
+      "Sloths can hold their breath longer than dolphins.",
+      "A group of flamingos is called a 'flamboyance.'",
+      "There's a species of jellyfish that can live forever.",
+      "Polar bear fur is actually clear, not white.",
+      "Wombat poop is cube-shaped.",
+      "Kangaroos can't walk backward.",
+      "Water makes up about 70% of an elephant's body weight.",
+      "The dot over the letter 'i' is called a 'tittle.'",
+      "Cats can't taste sweetness.",
+      "Some frogs can freeze without dying.",
+      "Your stomach gets a new lining every three to four days.",
+      "The longest hiccuping spree lasted 68 years.",
+      "Otters hold hands while they sleep to stay close.",
+      "Giraffes only need 5 to 30 minutes of sleep in a 24-hour period.",
+      "An ostrich's eye is bigger than its brain.",
+      "All clownfish are born male.",
+      "A cheetah can go from 0 to 60 mph in just a few seconds.",
+      "The world's smallest reptile was discovered in 2021 and is just 21 mm long.",
+      "Ants have been farming for millions of years, even before humans.",
+      "Goldfish can see more colors than humans.",
+      "A day on Venus is longer than a year on Venus.",
+      "A sneeze travels about 100 miles per hour.",
+      "Baby sea otters can't swim right away; their moms wrap them in kelp to keep them from floating away.",
+      "The human body has about 206 bones, but babies are born with around 270.",
+      "Some penguins mate for life.",
+      "Sea cucumbers breathe through their butts.",
+      "Bats always turn left when exiting a cave.",
+      "A blue whale's heart weighs as much as a small car.",
+      "Tigers have striped skin, not just striped fur.",
+      "Spiders recycle their webs by eating them.",
+      "Jellyfish have been around for more than 500 million years.",
+      "The moon is moving about an inch away from the Earth every year.",
+      "Peanuts are not nuts; they're legumes.",
+      "There are more trees on Earth than stars in the Milky Way galaxy.",
+      "A baby octopus is about the size of a flea when it's born.",
+      "Birds don’t urinate like mammals."
+    ];
+
+    const factDisplay = document.getElementById('factDisplay');
+    const generateFactButton = document.getElementById('generateFact');
+
+    generateFactButton.addEventListener('click', () => {
+      const randomFact = facts[Math.floor(Math.random() * facts.length)];
+      factDisplay.textContent = randomFact;
+    });
+  </script>
+</body>
+</html>
